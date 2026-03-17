@@ -1,0 +1,85 @@
+{
+  "name": "dev-translator",
+  "displayName": "Dev Translator Pro",
+  "description": "Professional translation, comment rewriting, and bulk comment translation with Status Bar control.",
+  "version": "1.1.0",
+  "publisher": "Parivartya",
+  "author": {
+    "name": "Parivartya corporation",
+    "email": "parivartyacorporation@gmail.com",
+    "url": "https://parivartya.in"
+  },
+   "repository": {
+    "type": "git",
+    "url": "https://github.com/RKCHAUHAN001/terminal-tune.git"
+  },
+  "icon": "icon.png",
+  "keywords": [
+    "Translater",
+    "Code Tranlater",
+    "Dev Translater",
+    "Translate"
+  ],
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Education",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Dev Translator",
+      "properties": {
+        "devTranslator.defaultLanguage": {
+          "type": "string",
+          "default": "en",
+          "description": "Default target language code (e.g., 'en', 'es', 'hi')."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "devtranslator.translate",
+        "title": "Dev Translator: Translate Selection"
+      },
+      {
+        "command": "devtranslator.rewrite",
+        "title": "Dev Translator: Rewrite for Developers"
+      },
+      {
+        "command": "devtranslator.translateComments",
+        "title": "Dev Translator: Translate Comments in File"
+      },
+      {
+        "command": "devtranslator.selectLanguage",
+        "title": "Dev Translator: Select Target Language"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "devtranslator.translate",
+          "when": "editorHasSelection",
+          "group": "navigation"
+        },
+        {
+          "command": "devtranslator.rewrite",
+          "when": "editorHasSelection",
+          "group": "navigation"
+        },
+        {
+          "command": "devtranslator.translateComments",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "dependencies": {
+    "@vitalets/google-translate-api": "^9.2.1"
+  }
+}
